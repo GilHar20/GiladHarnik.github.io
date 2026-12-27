@@ -78,5 +78,26 @@
       requestAnimationFrame(update);
     });
   }
+
+  // ----- 4. Copy the email address on click ----------------------
+  // The mailto link still works as usual, so visitors with a mail
+  // app get it opened. Everyone else has the address to paste.
+  const copyLink = document.querySelector('[data-copy]');
+  const toast = document.getElementById('toast');
+
+  if (copyLink && toast && navigator.clipboard) {
+    let hideTimer;
+
+    copyLink.addEventListener('click', () => {
+      navigator.clipboard.writeText(copyLink.dataset.copy).then(() => {
+        toast.textContent = 'Email address copied';
+        toast.classList.add('is-visible');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => toast.classList.remove('is-visible'), 2500);
+      }).catch(() => {
+        // Copying was blocked: the mailto link is still the fallback.
+      });
+    });
+  }
 })();
 
